@@ -5,8 +5,8 @@ import axios from "axios";
 export const userDataContext = createContext();
 
 function UserContext({ children }) {
-    const serverUrl = "http://localhost:5000";
-
+    const serverUrl = import.meta.env.VITE_SERVER_URL || "http://localhost:5000";
+    console.log("SERVER URL:", serverUrl);
     const [userData, setUserData] = useState(null);
     const [frontendImage, setFrontendImage] = useState(null);
     const [backendImage, setBackendImage] = useState(null);
